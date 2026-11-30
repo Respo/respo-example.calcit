@@ -37,10 +37,11 @@
                         hint-fn $ Fn respo.schema/RespoEvent
                           Fn app.schema/DispatchOp $ -> Unit
                           -> Unit
-                        let
-                            value $ :value e
-                          when (string? value)
+                        match
+                          try-decode-map-as (:value e) (quote String)
+                          (:ok value)
                             d! $ app.schema/DispatchOp :states cursor $ assoc state :content value
+                          (:err _) &unit
                         , &unit
                     space-x 8
                     button $ {} (:style ui/button) (:inner-text |Run)
@@ -102,10 +103,11 @@
                       hint-fn $ Fn respo.schema/RespoEvent
                         Fn app.schema/DispatchOp $ -> Unit
                         -> Unit
-                      let
-                          value $ :value e
-                        when (string? value)
+                      match
+                        try-decode-map-as (:value e) (quote String)
+                        (:ok value)
                           d! $ app.schema/DispatchOp :states cursor $ assoc state :draft value
+                        (:err _) &unit
                       , &unit
                   <> $ str "|This is a demo: " mark
                   pre $ {}
@@ -120,7 +122,7 @@
                       dec level
                   :ui log-plugin
           :examples $ []
-          :schema $ quote $ Fn (Map respo.schema/CoordKey app.schema/StateValue) String Number (-> respo.schema/Component) (:features :io :state)
+          :schema $ quote $ Fn (Map respo.schema/CoordKey app.schema/StateValue) String Number (-> respo.schema/Component) (:features :io :state) (:open :reflect)
         'effect-log $ %{} 'CodeEntry (:doc |)
           :code $ quote $ defeffect effect-log (mark) (action el at?)
             js-ffi.browser/console-log! $ str-spaced "|Effect happen:" mark action
@@ -149,10 +151,11 @@
                       hint-fn $ Fn respo.schema/RespoEvent
                         Fn app.schema/DispatchOp $ -> Unit
                         -> Unit
-                      let
-                          value $ :value e
-                        when (string? value)
+                      match
+                        try-decode-map-as (:value e) (quote String)
+                        (:ok value)
                           d! $ app.schema/DispatchOp :states cursor $ assoc state :draft value
+                        (:err _) &unit
                       , &unit
                 , :effect $ effect-log mark
           :examples $ []

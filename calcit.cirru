@@ -203,7 +203,7 @@
           :examples $ []
           :schema $ quote $ Fn schema/DispatchOp (-> Unit) (:features :io :state)
         'main! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn main! () (load-console-formatter!)
+          :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             println "|Running mode:" $ if config/dev? |dev |release
             render-app!
             add-watch! *store :changes $ fn (store prev) (render-app!)

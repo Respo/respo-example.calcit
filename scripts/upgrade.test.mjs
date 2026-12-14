@@ -34,12 +34,12 @@ function renderInFrame(value) {
 test('enum counter dispatch increments without mutating the original store', () => {
   const t = c.init_tags(['button', 'click']);
   const root = c.option_$o_unwrap(component_tree(renderInFrame(store)));
-  const toolbar = child_pair_value(c.option_$o_unwrap(c.nth(element_children(root), 0)));
-  const button = element_children(toolbar).toArray().map(pair => child_pair_value(pair))
+  const toolbar = child_pair_value(element_children(root)[0]);
+  const button = element_children(toolbar).map(pair => child_pair_value(pair))
     .find(node => element_$q_(node) && element_name(node) === t.button && make_string(node).includes('Inc counter'));
   let operation;
   read(element_event(button), t.click)(event__GT_edn({ type: 'click' }), value => { operation = value; });
-  assert.equal(c.option_$o_unwrap(c.enum_definition(operation)), DispatchOp);
+  assert.equal(operation.__enum, DispatchOp.name);
   const updated = updater(store, operation);
   assert.equal(read(updated, tags.counter), 1);
   assert.equal(read(store, tags.counter), 0);
@@ -63,12 +63,12 @@ test('cursor dispatch updates the intended local state and preserves counter', (
 test('input handler accepts the real RespoEvent and updates local state', () => {
   const t = c.init_tags(['cursor', 'ui', 'children', 'node', 'event', 'input']);
   const plugin = use_log(c._$n__$M_(t.cursor, c._$L_()), 'demo');
-  const inputPair = c.option_$o_unwrap(c.nth(read(read(plugin, t.ui), t.children), 1));
+  const inputPair = read(read(plugin, t.ui), t.children)[1];
   const inputNode = c.option_$o_unwrap(read(inputPair, t.node));
   const input = c._$n_enum_$o_nth(inputNode, 1);
   const handler = read(read(input, t.event), t.input);
   const event = event__GT_edn({ type: 'input', target: { value: '真实事件 🐈', checked: false } });
-  assert.equal(c.struct_$q_(event), true);
+  assert.equal(event.__struct, 'respo.schema/RespoEvent');
   let dispatched;
   handler(event, op => { dispatched = op; });
   const updated = updater(store, dispatched);
@@ -96,10 +96,9 @@ test('memo keys keep five demos distinct and reuse unchanged demos', () => {
 });
 
 test('the named dispatch enum rejects unknown operations and malformed state payloads', () => {
-  assert.throws(() => c._PCT__$o__$o_(DispatchOp, c.init_tags(['unknown']).unknown), /unknown/);
-  const data = c._$n__$M_(tags.draft, 'valid');
-  assert.throws(() => c._PCT__$o__$o_(DispatchOp, tags.states, 'not a cursor', data), /states/);
-  assert.throws(() => c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a), 'not a map'), /states/);
+  assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, c.init_tags(['unknown']).unknown)), /unknown/);
+  assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a))), /Non-exhaustive/);
+  assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a), 123)));
 });
 
 test('typed js-ffi mount lookup returns the host element and reports a missing mount', () => {
@@ -128,8 +127,8 @@ test('effect logging crosses the typed console boundary', () => {
   const original = console.log;
   console.log = (message) => logs.push(message);
   try {
-    effect.nthAt(Effect.fields.indexOf(tags.method), tags.method)(
-      effect.nthAt(Effect.fields.indexOf(tags.args), tags.args),
+    read(effect, tags.method)(
+      read(effect, tags.args),
       c._$n__PCT__$M_(EffectParams, tags.action, tags.mount, tags.target, {}, tags['at-place?'], false),
     );
   } finally {

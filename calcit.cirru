@@ -46,12 +46,18 @@
                     space-x 8
                     button $ {} (:style ui/button) (:inner-text |Run)
                       :on-click $ fn (e d!)
+                        hint-fn $ Fn respo.schema/RespoEvent
+                          Fn app.schema/DispatchOp $ -> Unit
+                          -> Unit
                         println $ .unwrap $ get state :content
                     space-x 24
                     <> $ str "|Counter: " $ :counter store
                     space-x 8
                     button $ {} (:style ui/button) (:inner-text "|Inc counter")
                       :on-click $ fn (e d!)
+                        hint-fn $ Fn respo.schema/RespoEvent
+                          Fn app.schema/DispatchOp $ -> Unit
+                          -> Unit
                         d! $ app.schema/DispatchOp :inc
                   space-y 16
                   memo-comp-by :a comp-demo
@@ -86,10 +92,8 @@
                     cached-plugin $ memo-value-by cursor use-log
                       decode-map-as (>> states :demo) (Map respo.schema/CoordKey app.schema/StateValue)
                       , |DEMO
-                  if (struct? cached-plugin)
-                    struct-match cached-plugin (LogPlugin plugin plugin)
-                      _ invalid $ raise |Expected-LogPlugin
-                    raise |Expected-LogPlugin
+                  struct-match cached-plugin (LogPlugin plugin plugin)
+                    _ invalid $ raise |Expected-LogPlugin
               println |Called: mark
               [] (:effect log-plugin)
                 div

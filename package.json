@@ -1,6 +1,6 @@
 {
   "dependencies": {
-    "@calcit/procs": "0.62.0-rc.1"
+    "@calcit/procs": "0.64.2"
   },
   "devDependencies": {
     "vite": "8.3.3"

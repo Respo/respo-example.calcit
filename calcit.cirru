@@ -203,6 +203,7 @@
           :code $ quote $ defn dispatch! (op)
             when config/dev? $ println |Dispatch: op
             reset! *store $ updater @*store op
+            render-app!
             , &unit
           :examples $ []
           :schema $ quote $ Fn schema/DispatchOp (-> Unit) (:features :io :state)
@@ -210,7 +211,6 @@
           :code $ quote $ defn main! () (calcit.js/load-console-formatter!)
             println "|Running mode:" $ if config/dev? |dev |release
             render-app!
-            add-watch! *store :changes $ fn (store prev) (render-app!)
             println "|App started."
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :js-ffi :state)
@@ -222,9 +222,7 @@
           :examples $ []
           :schema $ quote $ Fn (-> respo.dom/DomElement) (:features :js-ffi)
         'reload! $ %{} 'CodeEntry (:doc |)
-          :code $ quote $ defn reload! () (clear-cache!) (remove-watch! *store :changes)
-            add-watch! *store :changes $ fn (store prev) (render-app!)
-            render-app!
+          :code $ quote $ defn reload! () (clear-cache!) (render-app!)
           :examples $ []
           :schema $ quote $ Fn (-> Unit) (:features :io :state)
         'render-app! $ %{} 'CodeEntry (:doc |)

@@ -34,7 +34,7 @@
                       :placeholder |Content
                       :style $ .merge ui/expand ui/input
                       :on-input $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn app.schema/DispatchOp $ -> Unit
                           -> Unit
                         match
@@ -46,7 +46,7 @@
                     space-x 8
                     button $ {} (:style ui/button) (:inner-text |Run)
                       :on-click $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn app.schema/DispatchOp $ -> Unit
                           -> Unit
                         println $ .unwrap $ get state :content
@@ -55,7 +55,7 @@
                     space-x 8
                     button $ {} (:style ui/button) (:inner-text "|Inc counter")
                       :on-click $ fn (e d!)
-                        hint-fn $ Fn respo.schema/RespoEvent
+                        fn-type $ Fn respo.schema/RespoEvent
                           Fn app.schema/DispatchOp $ -> Unit
                           -> Unit
                         d! $ app.schema/DispatchOp :inc
@@ -104,7 +104,7 @@
                     :value $ .unwrap $ get state :draft
                     :style ui/input
                     :on-input $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn app.schema/DispatchOp $ -> Unit
                         -> Unit
                       match
@@ -152,7 +152,7 @@
                     :value $ .unwrap $ get state :draft
                     :style ui/input
                     :on-input $ fn (e d!)
-                      hint-fn $ Fn respo.schema/RespoEvent
+                      fn-type $ Fn respo.schema/RespoEvent
                         Fn app.schema/DispatchOp $ -> Unit
                         -> Unit
                       match

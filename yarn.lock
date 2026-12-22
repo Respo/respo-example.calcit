@@ -12,15 +12,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@calcit/procs@npm:0.67.0":
-  version: 0.67.0
-  resolution: "@calcit/procs@npm:0.67.0"
+"@calcit/procs@npm:0.75.0":
+  version: 0.75.0
+  resolution: "@calcit/procs@npm:0.75.0"
   dependencies:
     "@calcit/finger-vec": "npm:0.1.1"
     "@calcit/ternary-tree": "npm:0.0.26"
     "@cirru/parser.ts": "npm:0.0.10"
     "@cirru/writer.ts": "npm:^0.1.9"
-  checksum: 10c0/5be0f39ee34cccacc584ba9f7e5ee23870b4c2c19af6ebf383423c2ab9c9cb38d683c7bddd74cc6c620dfa8574d6e333e91ad908b9a76bdc9334cbf650d5a77d
+  checksum: 10c0/0801f1e240f21a7173d41cbdc181d6f1c7bbe9b0c6176bae82bb3f9fa3269195cde8287acfcd1571be87bf20571e38a9ee6a6af404a478ad4e0ee1316932864b
   languageName: node
   linkType: hard
 
@@ -523,7 +523,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@calcit/procs": "npm:0.67.0"
+    "@calcit/procs": "npm:0.75.0"
     vite: "npm:8.3.3"
   languageName: unknown
   linkType: soft

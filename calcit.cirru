@@ -4,7 +4,7 @@
   :package |app
   :entries $ {} $ :default
     {} (:description |Browser-example) (:init-fn 'app.main/main!) (:mode :js) (:reload-fn 'app.main/reload!)
-      :modules $ [] |respo.calcit/ |respo-ui.calcit/ |js-ffi/
+      :modules $ []
       :type-slots $ {} $ :dispatch-op 'app.schema/DispatchOp
   :files $ {}
     'app.comp.container $ %{} 'FileEntry

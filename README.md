@@ -2,6 +2,8 @@
 Respo Calcit Example
 ----
 
+在线浏览源码：<a href="https://repo.calcit-lang.org/calcit-viewer/?repo=Respo/respo-example.calcit" target="_blank" rel="noopener noreferrer">Calcit Viewer</a>
+
 ### 使用者影响
 
 CLI 与 `@calcit/procs` 配对正式 **0.62.0-rc.1**。升级后重新安装依赖并构建前端。模块使用已发布的 Respo **0.20.14**、UI **0.16.16** 和 JS FFI **0.2.45**，传递依赖 Router 为 **0.12.30**。

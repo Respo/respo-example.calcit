@@ -32,10 +32,10 @@ jobs:
         corepack enable
         corepack prepare yarn@4.18.0 --activate
 
-    - uses: calcit-lang/setup-calcit@v1.6.1
+    - uses: calcit-lang/setup-calcit@v1.7.0
       with:
         tools: calcit,caps
-        caps-version: "0.3.0"
+        caps-version: "0.3.1"
         deps-file: deps.cirru
 
     - name: Install and validate
@@ -48,7 +48,7 @@ jobs:
         calcit calcit.cirru edit format
         git diff --quiet -- calcit.cirru
         calcit calcit.cirru fix --workflow strict --verify --format json | jq -e '.data.workflow.status == "passed" and .diagnostics == []'
-        calcit calcit.cirru --check-only --all-defs
+        calcit calcit.cirru --check-only --all-defs --include-tests
         calcit calcit.cirru test --require-match --summary-only --format json
         bash scripts/check-types.sh
 

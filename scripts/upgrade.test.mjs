@@ -140,7 +140,7 @@ test('memo keys keep five demos distinct and reuse unchanged demos', () => {
 
 test('the named dispatch enum rejects unknown operations and malformed state payloads', () => {
   assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, c.init_tags(['unknown']).unknown)), /unknown/);
-  assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a))), /Non-exhaustive/);
+  assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a))), /decode-map-as failed/);
   assert.throws(() => updater(store, c._PCT__$o__$o_(DispatchOp, tags.states, c._$L_(tags.a), 123)));
 });
 
